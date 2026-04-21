@@ -1,0 +1,178 @@
+{
+  "name": "MisterSyntax",
+  "scopeName": "source.mister",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#arrays"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#messageCalls"
+    },
+    {
+      "include": "#assignments"
+    },
+    {
+      "include": "#classes"
+    },
+    {
+      "include": "#variables"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-hyphen.mister",
+          "match": "--.*$"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.mister",
+          "match": "\\b(?:true|false)\\b"
+        },
+        {
+          "name": "constant.language.nil.mister",
+          "match": "\\bnil\\b"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.single.mister",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "name": "constant.character.escape.mister",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.mister",
+      "match": "-?\\b\\d+(?:\\.\\d+)?\\b"
+    },
+    "arrays": {
+      "name": "meta.array.mister",
+      "begin": "\\[",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.array.begin.mister"
+        }
+      },
+      "end": "\\]",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.array.end.mister"
+        }
+      },
+      "patterns": [
+        {
+          "include": "$self"
+        },
+        {
+          "name": "punctuation.separator.comma.mister",
+          "match": ","
+        }
+      ]
+    },
+    "functions": {
+      "name": "meta.function.block.mister",
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.function.begin.mister"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.function.end.mister"
+        }
+      },
+      "patterns": [
+        {
+          "name": "variable.parameter.mister",
+          "begin": "\\|",
+          "end": "\\|",
+          "patterns": [
+            {
+              "include": "#variables"
+            },
+            {
+              "include": "#classes"
+            }
+          ]
+        },
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "messageCalls": {
+      "patterns": [
+        {
+          "name": "entity.name.function.operator.mister",
+          "match": "\\+|\\-|\\*|\\/|%|\\^|==|!="
+        },
+        {
+          "name": "entity.name.function.property.mister",
+          "match": "\\.[A-Za-z0-9_]+"
+        },
+        {
+          "name": "meta.argument.named.mister",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.mister"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.mister"
+            }
+          },
+          "match": "([A-Za-z_][A-Za-z0-9_]*)(:)"
+        }
+      ]
+    },
+    "assignments": {
+      "name": "meta.assignment.mister",
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(=)",
+      "captures": {
+        "1": {
+          "name": "variable.other.mister"
+        },
+        "2": {
+          "name": "keyword.operator.assignment.mister"
+        }
+      }
+    },
+    "classes": {
+      "name": "entity.name.type.class.mister",
+      "match": "\\b[A-Z][A-Za-z0-9_]*\\b"
+    },
+    "variables": {
+      "name": "variable.other.mister",
+      "match": "\\b[a-z][A-Za-z0-9_]*\\b"
+    }
+  },
+  "fileTypes": [
+    "mister"
+  ],
+  "uuid": "c4b7433e-5cb0-4b37-8243-58cc4b23a1a3"
+}

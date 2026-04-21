@@ -1,0 +1,36 @@
+{
+  "name": "mr-vscode",
+  "displayName": "Mr. Syntax",
+  "version": "1.0.0",
+  "description": "Syntax highlighting for Mr. Syntax",
+  "engines": {
+    "vscode": "^1.0.0"
+  },
+  "repository": {
+    "url": "https://github.com/gakimball/mr-vscode"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "mister",
+        "extensions": [
+          ".mr"
+        ],
+        "aliases": [
+          "mr"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "mister",
+        "scopeName": "source.mister",
+        "path": "./mrSyntax.tmLanguage.json"
+      }
+    ]
+  }
+}
